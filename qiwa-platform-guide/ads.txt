@@ -1,0 +1,1 @@
+# Add verified publisher records only after AdSense approval. No IDs invented.
