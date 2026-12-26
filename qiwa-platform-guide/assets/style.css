@@ -81,8 +81,19 @@ html.dark{--bg:#07191e;--card:#0e2b32;--ink:#e7f5f1;--mut:#a9c6c2;--line:#1c454d
 html.dark a{color:#5eead4}html.dark .brand,html.dark nav.mainnav a,html.dark .scard,html.dark .sugg a{color:#e7f5f1}
 html.dark .result{color:var(--turq)}html.dark .notice{background:#123a41;border-color:#1c454d;color:#e7f5f1}
 html.dark .chip{color:#5eead4}html.dark .hbtn{color:#5eead4}
+html.dark .btn.ghost{color:#5eead4;border:1px solid #245b65}
 html.dark .err{color:#fda4a4}
 @media(max-width:480px){.brand{font-size:15.5px;white-space:normal;line-height:1.3}.brand .bname{overflow:visible}.hbtn{padding:6px 8px}}
 @media(max-width:380px){.brand{font-size:15.5px}.logo{width:36px;height:36px}.hbtn{padding:6px 7px}
  main{padding-inline:12px}.hrow{padding-inline:12px}.scard{min-height:118px}.scard span{font-size:14.5px}
- .acard .thumb{width:54px;height:54px}
+ .acard .thumb{width:54px;height:54px}}
+:target{scroll-margin-top:84px}
+.sugg:empty{display:none}
+.sugg a:last-child{border-bottom:0}
+.sugg a.nohit{color:var(--mut);cursor:default}
+.sugg a.nohit:hover{background:transparent;text-decoration:none}
+.copy-ok{display:inline-flex;align-items:center;margin-inline-start:8px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--petrol);font-size:13px;font-weight:700;vertical-align:middle}
+html.dark .copy-ok{color:#5eead4}
+.btn,.calc,.hbtn{transition:transform .12s ease,opacity .12s ease,box-shadow .12s ease}
+.btn:hover,.calc:hover,.hbtn:hover{opacity:.94}
+.btn:active,.calc:active,.hbtn:active{transform:scale(.98)}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /qiwa-platform-guide/ar/admin/
+Disallow: /qiwa-platform-guide/en/admin/
+
+Sitemap: https://servicesgeneral.github.io/qiwa-platform-guide/sitemap.xml

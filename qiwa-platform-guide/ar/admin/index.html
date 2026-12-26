@@ -4,10 +4,10 @@
 <meta name="description" content="Admin"><link rel="canonical" href="https://servicesgeneral.github.io/qiwa-platform-guide/ar/admin/">
 <link rel="alternate" hreflang="ar" href="https://servicesgeneral.github.io/qiwa-platform-guide/ar/admin/"><link rel="alternate" hreflang="en" href="https://servicesgeneral.github.io/qiwa-platform-guide/en/admin/">
 <link rel="alternate" hreflang="x-default" href="https://servicesgeneral.github.io/qiwa-platform-guide/ar/">
-<meta property="og:title" content="Admin"><meta property="og:description" content="Admin"><meta property="og:type" content="website"><meta property="og:url" href="https://servicesgeneral.github.io/qiwa-platform-guide/ar/admin/">
-<meta name="twitter:card" content="summary"><meta name="theme-color" content="#00616A">
+<meta property="og:title" content="Admin"><meta property="og:description" content="Admin"><meta property="og:type" content="website"><meta property="og:url" content="https://servicesgeneral.github.io/qiwa-platform-guide/ar/admin/"><meta property="og:locale" content="ar_SA"><meta property="og:image" content="https://servicesgeneral.github.io/qiwa-platform-guide/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://servicesgeneral.github.io/qiwa-platform-guide/assets/og-cover.jpg"><meta name="theme-color" content="#00616A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23092D35'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%2316CDB2' font-family='Arial' font-weight='bold'%3Eق%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/qiwa-platform-guide/assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"><link rel="stylesheet" href="/qiwa-platform-guide/assets/style.css">
 <script>try{if(localStorage.theme=='dark')document.documentElement.classList.add('dark')}catch(e){}</script></head>
 <body><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header><div class="hrow"><a class="brand" href="/qiwa-platform-guide/ar/"><span class="logo">ق</span><span class="bname">شرح منصة قوى</span></a>
@@ -21,8 +21,8 @@
 <div class="scrim" id="scrim" onclick="closeMenu()"></div></header>
 <div class="disc">شرح منصة قوى هو موقع تعليمي مستقل وغير رسمي، يهدف إلى شرح خدمات منصة قوى وتبسيط إجراءاتها، ولا يتبع منصة قوى أو وزارة الموارد البشرية والتنمية الاجتماعية، ولا يقدم الخدمات الحكومية مباشرة. <a href="https://www.qiwa.sa" rel="noopener">المنصة الرسمية qiwa.sa</a></div>
 <main id="main"><h1>إدارة المحتوى</h1>
-<div class="notice">لوحة محلية آمنة بلا كلمات مرور داخل JavaScript: لا تُنشر للزوار ولا تُفهرس. الإدارة الفعلية من ملفات المشروع، وأي لوحة إنتاج عامة تحتاج مصادقة خادم حقيقية قبل الإطلاق.</div>
-<p>إضافة/تعديل مقالة: عدّل content/part1.json أو part2.json أو part3.json (عربي) أو content/en.json أو en2.json (إنجليزي)، وأضف سطرًا في src/data.py لمقالة جديدة، ثم شغّل python3 src/build.py واختبر. إدارة الأقسام وترتيب الرئيسية والمميزة ومواضع الإعلانات من src/build.py (SERVICE_CARDS وPOPULAR وadslot المعطلة افتراضيًا).</p>
+<div class="notice">صفحة مسودة محلية غير مفهرسة (لا تحتوي على كلمات مرور). الإدارة الفعلية للمحتوى تتم من بيئة المشروع الرئيسية أو عبر نظام إدارة محمي بمصادقة خادم قبل أي استخدام عام.</div>
+<p>يمكنك هنا تجربة إعداد مسودة محلية وحفظها داخل المتصفح فقط دون إرسال أي بيانات إلى الخادم أو التأثير على الموقع المنشور.</p>
 <p class="meta">إحصائيات المحتوى الفعلية: 40 مقالة لكل لغة · 6 حاسبات · 16 قسمًا · آخر مراجعة 2026-12-25</p>
 <label>عنوان مسودة<input id="admTitle"></label>
 <label>نص المسودة<textarea id="admBody" rows="8"></textarea></label>
@@ -44,7 +44,7 @@
 </div><p class="meta">© 2026 شرح منصة قوى — جميع الحقوق محفوظة. محتوى تعليمي مستقل.</p></div></footer>
 <button id="topBtn" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة إلى الأعلى">↑</button>
 <div class="cookie" id="cookie" role="dialog" aria-label="ملفات تعريف الارتباط">
-<p>نستخدم ملفات تعريف ارتباط أساسية لتشغيل الموقع، وقد نستخدم تحليلات وإعلانات مستقبلًا بعد موافقتك حيث يلزم. راجع سياسة الخصوصية.
+<p>نستخدم ملفات تعريف ارتباط أساسية لتشغيل الموقع، وقد نستخدم تحليلات وإعلانات مستقبلًا بعد موافقتك حيث يلزم. راجع سياسة الخصوصية.</p>
 <button class="btn" type="button" onclick="cookieChoice('all')">موافق</button>
 <button class="hbtn" type="button" onclick="cookieChoice('essential')">الأساسية فقط</button></div>
 <script src="/qiwa-platform-guide/assets/app.js" defer></script></body></html>
