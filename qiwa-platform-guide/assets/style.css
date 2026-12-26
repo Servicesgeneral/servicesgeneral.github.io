@@ -8,7 +8,8 @@ header{background:var(--card);color:var(--ink);position:sticky;top:0;z-index:30;
 .hrow{display:flex;align-items:center;gap:8px;max-width:1180px;margin:auto;padding:8px 14px}
 .brand{font-size:19px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap;min-width:0;overflow:hidden}.brand .bname{overflow:hidden;text-overflow:ellipsis}
 .brand:hover{text-decoration:none}
-.logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--petrol);color:#fff;border-radius:11px;font-weight:900;font-size:21px;flex:none}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:linear-gradient(135deg,#0b727b,#072b33);color:#fff;border-radius:11px;flex:none;overflow:hidden;box-shadow:0 3px 10px #072b3328}
+.logo-svg{width:100%;height:100%;display:block}
 .hbtn{background:var(--soft);color:var(--petrol);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-weight:700;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none}
 .hbtn:hover{text-decoration:none}
 .spacer{flex:1}
@@ -62,7 +63,14 @@ button.calc,.btn{display:inline-flex;align-items:center;justify-content:center;b
 .btn.ghost{background:var(--soft);color:var(--petrol)}
 details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px 16px;margin:9px 0}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;padding:6px 0}
-.adslot{display:none}.adslot[data-enabled="1"]{display:block;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut);margin:18px 0;min-height:90px}
+.adslot{display:none}.adslot[data-enabled="1"]{display:block;position:relative;border:1px solid var(--line);border-radius:12px;padding:24px 16px 16px;text-align:center;color:var(--mut);margin:24px 0;min-height:110px;background:var(--card)}
+.adslot[data-enabled="1"]::before{content:"Advertisement";position:absolute;top:6px;inset-inline-start:12px;font-size:11px;letter-spacing:.03em;color:var(--mut);opacity:.85}
+html[lang=ar] .adslot[data-enabled="1"]::before{content:"إعلان"}
+.policy-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 8px #092d350a}
+.policy-box h2{margin:.2em 0 .5em;font-size:20px;color:var(--petrol)}
+html.dark .policy-box h2{color:#5eead4}
+.policy-box ul{margin:.4em 0;padding-inline-start:20px}
+.policy-box li{margin:6px 0}
 footer{background:var(--dark);color:#d9f4ee;padding:28px 16px}footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 .fwrap{max-width:1180px;margin:auto}
 .fgrid{display:grid;gap:18px}@media(min-width:768px){.fgrid{grid-template-columns:2fr 1fr 1fr}}

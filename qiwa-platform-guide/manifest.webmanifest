@@ -1,0 +1,31 @@
+{
+  "name": "شرح منصة قوى | Qiwa Platform Guide",
+  "short_name": "شرح قوى",
+  "description": "دليل تعليمي مستقل ومبسط لخدمات منصة قوى أفراد وأعمال مع حاسبات مجانية.",
+  "start_url": "/qiwa-platform-guide/ar/",
+  "scope": "/qiwa-platform-guide/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#00616A",
+  "background_color": "#f4f7f6",
+  "icons": [
+    {
+      "src": "/qiwa-platform-guide/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/qiwa-platform-guide/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/qiwa-platform-guide/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
