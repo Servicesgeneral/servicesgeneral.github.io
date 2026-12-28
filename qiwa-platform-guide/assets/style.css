@@ -113,3 +113,42 @@ details.disc summary::after{content:"";width:7px;height:7px;border:solid current
 details.disc[open] summary::after{transform:translateY(2px) rotate(225deg)}
 details.disc>div{max-width:740px;margin:auto;padding:2px 0 10px;font-size:14px}
 details.disc a{font-weight:700;text-decoration:underline}
+
+/* Responsive navigation, reading and search */
+footer .fwrap>.meta{color:#c5e4e2}
+.sugg{max-height:min(48dvh,400px);overflow-y:auto;overscroll-behavior:contain}
+.search-message{padding:12px}
+.sugg a:focus-visible{outline-offset:-3px}
+.cookie.show{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 10px}
+.cookie.show p{font-size:14px;line-height:1.45;margin:0}
+.cookie.show a,html.dark .cookie.show a{color:#baf6eb;text-decoration:underline}
+.cookie.show button{margin:0;min-height:44px;min-width:106px;padding:5px 12px;font-size:14px}
+.pref-link{background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;border:0;padding:6px}
+#main .acard h2,#main .card h2.list-title{font-size:18px;line-height:1.5;margin:5px 0}
+@media(max-width:1023px){
+ nav.mainnav:not(.open){visibility:hidden}
+ body:has(.mainnav.open){overflow:hidden}
+ body:has(.mainnav.open) .cookie{visibility:hidden}
+}
+@media(min-width:1024px){
+ nav.mainnav{padding-bottom:4px;gap:0}
+ nav.mainnav a{font-size:14px;padding:4px 9px;min-height:36px}
+}
+@media(max-width:480px){
+ .hero{padding:16px 12px}
+ .hero h1{font-size:22px}
+ .hero p{font-size:15px;line-height:1.55}
+ .hero .searchbox{margin-top:10px}
+ .hero .searchbox label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .hero .searchbox input{min-height:46px;padding:10px 12px}
+ .hero:focus-within{scroll-margin-top:130px}
+ .scard{min-height:102px}
+ .cookie.show p{width:100%;text-align:center}
+}
+@media(max-width:360px){
+ .hrow{gap:4px;padding-inline:7px}
+ .brand{gap:5px;font-size:14px;white-space:normal;line-height:1.25}
+ .bname{overflow-wrap:normal}
+ .hrow .hbtn{padding:5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.mainnav{transition:none}}
