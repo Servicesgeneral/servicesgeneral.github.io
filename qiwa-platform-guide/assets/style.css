@@ -105,3 +105,11 @@ html.dark .copy-ok{color:#5eead4}
 .btn,.calc,.hbtn{transition:transform .12s ease,opacity .12s ease,box-shadow .12s ease}
 .btn:hover,.calc:hover,.hbtn:hover{opacity:.94}
 .btn:active,.calc:active,.hbtn:active{transform:scale(.98)}
+details.disc{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:0 12px;background:var(--soft);color:var(--ink)}
+details.disc summary{justify-content:center;gap:9px;font-size:14px;line-height:1.4;min-height:36px;padding:5px 0;list-style:none}
+details.disc summary::-webkit-details-marker{display:none}
+details.disc summary::before{content:"i";border:1.5px solid currentColor;border-radius:50%;width:15px;height:15px;font:700 13px/15px Georgia,serif;text-align:center}
+details.disc summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+details.disc[open] summary::after{transform:translateY(2px) rotate(225deg)}
+details.disc>div{max-width:740px;margin:auto;padding:2px 0 10px;font-size:14px}
+details.disc a{font-weight:700;text-decoration:underline}
