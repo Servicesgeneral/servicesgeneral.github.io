@@ -141,3 +141,15 @@ async function siteSearch(input,boxId){var rawQ=input.value.trim();var q=normAr(
   document.addEventListener('visibilitychange',tick);
   window.addEventListener('pageshow',tick);
 })();
+
+;(function compactDisclaimer(){
+  const note=document.querySelector('header + div.disc');
+  if(!note) return;
+  const details=document.createElement('details');
+  details.className='disc';
+  const summary=document.createElement('summary');
+  summary.textContent=lang()==='en'?'Independent, unofficial guide':'دليل مستقل وغير رسمي';
+  note.replaceWith(details);
+  note.classList.remove('disc');
+  details.append(summary,note);
+})();
