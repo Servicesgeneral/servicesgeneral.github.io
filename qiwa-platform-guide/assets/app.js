@@ -90,3 +90,54 @@ async function siteSearch(input,boxId){var rawQ=input.value.trim();var q=normAr(
  var hits=idx.filter(function(x){return terms.some(function(t){return x._n.includes(t)})}).slice(0,8);
  box.innerHTML=hits.length?hits.map(function(x){return '<a href="'+esc(x.u)+'"><strong>'+esc(x.t)+'</strong> <span class="meta">'+esc(x.s)+'</span></a>'}).join('')
   :'<a class="nohit" href="javascript:void(0)">'+(lang()=='ar'?'لا نتائج مطابقة. جرّب: نقل الكفالة، عقد، رخصة.':'No matches. Try: transfer, contract, permit.')+'</a>'}
+
+;(function makkahClock(){
+  const header=document.querySelector('header');
+  if(!header || document.getElementById('makkah-clock')) return;
+  const ar=lang()==='ar';
+  const format=options=>new Intl.DateTimeFormat(ar?'ar-SA':'en-GB',{
+    timeZone:'Asia/Riyadh',numberingSystem:'latn',...options
+  });
+  const time=format({hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h12'});
+  const date={year:'numeric',month:'long',day:'numeric'};
+  const solar=format({...date,calendar:'gregory',weekday:'long'});
+  const lunar=format({...date,calendar:'islamic-umalqura',era:'short'});
+  const style=document.createElement('style');
+  style.textContent=`
+    #makkah-clock{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+      gap:3px 18px;padding:6px 8px;background:linear-gradient(110deg,#063640,#00616a);
+      color:white;font-size:14px;line-height:1.5;font-weight:500}
+    #makkah-clock strong{display:flex;align-items:center;gap:8px}
+    #makkah-clock time{color:#9affe1;font:700 15px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+    #makkah-clock span{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 9px}
+    #makkah-clock bdi+bdi{border-inline-start:1px solid #ffffff66;padding-inline-start:9px}
+    :target{scroll-margin-top:145px}
+    @media(max-width:680px){#makkah-clock{font-size:13px;gap:2px;padding:4px}
+      #makkah-clock strong{width:100%;justify-content:center;font-size:14px}}
+    @media print{#makkah-clock{display:none}}`;
+  document.head.append(style);
+  const bar=document.createElement('div');
+  bar.id='makkah-clock';
+  bar.innerHTML='<strong><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#9affe1" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="8.5"/><path d="M10 5v5l3 2"/></svg>'+
+    (ar?'توقيت مكة المكرمة':'Makkah time')+
+    '<time dir="ltr" aria-live="off"></time></strong><span><bdi></bdi><bdi></bdi></span>';
+  const clock=bar.querySelector('time');
+  const [gregorian,hijri]=bar.querySelectorAll('bdi');
+  let timer;
+  function tick(){
+    clearTimeout(timer);
+    const now=new Date();
+    clock.textContent=time.format(now);
+    clock.dateTime=now.toISOString();
+    const day=solar.format(now)+(ar?' م':'');
+    if(gregorian.textContent!==day){
+      gregorian.textContent=day;
+      hijri.textContent=lunar.format(now);
+    }
+    if(!document.hidden) timer=setTimeout(tick,1000-now.getMilliseconds());
+  }
+  tick();
+  header.prepend(bar);
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('pageshow',tick);
+})();
