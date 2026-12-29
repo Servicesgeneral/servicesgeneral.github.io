@@ -7,7 +7,7 @@
 <meta property="og:title" content="Contact Us | Qiwa Platform Guide"><meta property="og:description" content="For editorial corrections and outdated-information reports, contact site management via the official email to be announced here at launch after owner appro"><meta property="og:type" content="website"><meta property="og:url" content="https://servicesgeneral.github.io/qiwa-platform-guide/en/contact/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://servicesgeneral.github.io/qiwa-platform-guide/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://servicesgeneral.github.io/qiwa-platform-guide/assets/og-cover.jpg"><meta name="theme-color" content="#00616A">
 <link rel="icon" type="image/svg+xml" href="/qiwa-platform-guide/assets/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="/qiwa-platform-guide/assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/qiwa-platform-guide/assets/apple-touch-icon.png"><link rel="manifest" href="/qiwa-platform-guide/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"><link rel="stylesheet" href="/qiwa-platform-guide/assets/style.css?v=28d"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://servicesgeneral.github.io/qiwa-platform-guide/en/"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"><link rel="stylesheet" href="/qiwa-platform-guide/assets/style.css?v=29c"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://servicesgeneral.github.io/qiwa-platform-guide/en/"}]}</script>
 <script>try{if(localStorage.theme=='dark')document.documentElement.classList.add('dark')}catch(e){}</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="hrow"><a class="brand" href="/qiwa-platform-guide/en/"><span class="logo" aria-hidden="true"><svg class="logo-svg" viewBox="0 0 64 64" width="40" height="40"><rect x="15" y="33" width="8.5" height="17" rx="4.25" fill="#2CE6C8"/><rect x="27.75" y="23.5" width="8.5" height="26.5" rx="4.25" fill="#FFFFFF"/><rect x="40.5" y="14" width="8.5" height="36" rx="4.25" fill="#2CE6C8"/><circle cx="19.25" cy="24" r="4.25" fill="#5EEAD4"/></svg></span><span class="bname">Qiwa Guide</span></a>
@@ -21,12 +21,26 @@
 <div class="scrim" id="scrim" onclick="closeMenu()"></div></header>
 <div class="disc">Qiwa Platform Guide is an independent, unofficial educational website explaining Qiwa services. It is not affiliated with Qiwa or the Ministry of Human Resources and Social Development, and does not provide government services directly. <a href="https://www.qiwa.sa" rel="noopener">Official qiwa.sa</a></div>
 <main id="main"><nav class="crumbs" aria-label="breadcrumb"><a href="/qiwa-platform-guide/en/">Home</a> › <span aria-current="page">Contact Us</span></nav>
-<h1>Contact Us</h1><p class="notice">GitHub issues are public. Omit names, request numbers and personal data.</p>
-<p class="meta">Last updated &amp; reviewed: 2026-12-26</p>
-<div class="policy-box"><h2>Report a Correction or Suggest an Update</h2>
-<p>We welcome editorial feedback and outdated-information reports to keep our guides accurate. Please include:</p>
-<ul><li>The URL of the article or calculator.</li><li>A brief description of what needs correction or updating.</li><li>A link to an official source (if available) from qiwa.sa or HRSD.</li></ul>
-<p>You can submit feedback and correction requests via our <a href="https://github.com/Servicesgeneral/servicesgeneral.github.io/issues" rel="noopener" target="_blank">project feedback &amp; issues tracker</a>.</p></div>
+<h1>Contact Us</h1>
+<p class="meta">Last updated &amp; reviewed: 2026-12-29</p>
+<div class="policy-box"><h2>Direct Email Contact</h2>
+<p>We welcome questions, editorial feedback, and content update suggestions via our direct project email:</p>
+<div class="contact-direct"><a class="c-email" href="mailto:abdalkader769@gmail.com">abdalkader769@gmail.com</a><button class="btn ghost" type="button" onclick="copyEmailAddr('abdalkader769@gmail.com','cfEmailStatus')">Copy email</button></div>
+<p class="c-status" id="cfEmailStatus" aria-live="polite"></p></div>
+<div class="policy-box"><h2>Send a Message From This Page</h2>
+<p>Fill out the form below and click "Send message" to open a pre-addressed email in your mail app, or use "Copy message" to paste it into any email service.</p>
+<form class="contact-form" onsubmit="return sendContact(event)" novalidate>
+<div class="c-row">
+<label for="cfName">Your name <span class="req">*</span><input id="cfName" type="text" required autocomplete="name" placeholder="Enter your name"></label>
+<label for="cfEmail">Your email <span class="req">*</span><input id="cfEmail" type="email" required autocomplete="email" placeholder="example@email.com"></label>
+</div>
+<label for="cfSubject">Subject<select id="cfSubject"><option value="General inquiry">General inquiry</option><option value="Correction or content update">Correction or content update</option><option value="Suggest an article or tool">Suggest an article or tool</option><option value="Technical or calculator issue">Technical or calculator issue</option><option value="Partnership or advertising">Partnership or advertising</option></select></label>
+<label for="cfMessage">Message <span class="req">*</span><textarea id="cfMessage" required placeholder="Share your question or the article URL you would like us to review..."></textarea></label>
+<div class="btnrow"><button class="calc" type="submit">Send message</button><button class="btn ghost" type="button" onclick="copyContactDraft()">Copy message</button></div>
+<p class="c-status" id="cfStatus" aria-live="polite"></p>
+</form></div>
+<div class="policy-box"><h2>When Reporting a Correction</h2>
+<ul><li>Include the URL of the article or calculator.</li><li>Briefly describe what needs updating or correction.</li><li>Add an official source link (if available) from qiwa.sa or HRSD.</li><li>Technical reports can also be filed via the <a href="https://github.com/Servicesgeneral/servicesgeneral.github.io/issues" rel="noopener" target="_blank">project issues tracker on GitHub</a> <span class="meta">(note: GitHub issues are public — do not post personal details or request numbers)</span>.</li></ul></div>
 <div class="notice"><strong>Security notice:</strong> Never send Iqama/ID numbers, passwords, verification codes, or document copies. This is an independent educational site and cannot access your account or process services. For official transactions and support, visit <a href="https://www.qiwa.sa" rel="noopener" target="_blank">official qiwa.sa</a>.</div>
 <div class="adslot" data-enabled="0" aria-hidden="true"></div></main>
 <footer><div class="fwrap"><div class="fgrid">
@@ -46,4 +60,4 @@
 <div class="cookie" id="cookie" role="dialog" aria-label="Privacy notice">
 <p>Preferences are saved on this device. <a href="/qiwa-platform-guide/en/privacy/">Privacy</a></p>
 <button class="hbtn" type="button" onclick="cookieChoice('essential')">Got it</button></div>
-<script src="/qiwa-platform-guide/assets/app.js?v=28d" defer></script></body></html>
+<script src="/qiwa-platform-guide/assets/app.js?v=29c" defer></script></body></html>

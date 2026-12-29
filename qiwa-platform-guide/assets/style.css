@@ -152,3 +152,18 @@ footer .fwrap>.meta{color:#c5e4e2}
  .hrow .hbtn{padding:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.mainnav{transition:none}}
+.contact-direct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:12px 16px;margin:12px 0}
+.contact-direct .c-email{font-weight:800;direction:ltr;unicode-bidi:isolate;color:var(--petrol);word-break:break-all}
+html.dark .contact-direct .c-email{color:#5eead4}
+.contact-form{display:grid;gap:4px}
+.contact-form .c-row{display:grid;gap:10px}
+@media(min-width:640px){.contact-form .c-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contact-form label{font-weight:700;font-size:15px}
+.contact-form textarea{min-height:140px;resize:vertical}
+.contact-form .req{color:#b3261e}
+html.dark .contact-form .req{color:#fda4a4}
+.c-status{margin-top:12px;font-weight:700;min-height:1.4em}
+.c-status.ok{color:#0f766e}
+html.dark .c-status.ok{color:#5eead4}
+.c-status.err{color:#b3261e}
+html.dark .c-status.err{color:#fda4a4}

@@ -195,3 +195,45 @@ async function siteSearch(input,boxId){
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  });
 })();
+function _flashStatus(id,msg,cls){var el=document.getElementById(id);if(!el)return;el.className='c-status '+(cls||'');el.textContent=msg}
+function _buildContactText(){
+ var name=(document.getElementById('cfName')||{}).value||'';
+ var email=(document.getElementById('cfEmail')||{}).value||'';
+ var subj=(document.getElementById('cfSubject')||{}).value||'';
+ var msg=(document.getElementById('cfMessage')||{}).value||'';
+ name=name.trim();email=email.trim();subj=subj.trim();msg=msg.trim();
+ var ar=lang()==='ar';
+ var subject=(ar?'[شرح منصة قوى] ':'[Qiwa Platform Guide] ')+subj+(name?' — '+name:'');
+ var body=(ar?'الاسم: ':'Name: ')+name+'\n'+(ar?'البريد الإلكتروني: ':'Email: ')+email+'\n'+(ar?'الموضوع: ':'Subject: ')+subj+'\n\n'+msg;
+ return {name:name,email:email,subj:subj,msg:msg,subject:subject,body:body};
+}
+function sendContact(e){
+ if(e&&e.preventDefault)e.preventDefault();
+ var ar=lang()==='ar';
+ var d=_buildContactText();
+ var to='abdalkader769@gmail.com';
+ var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
+ if(!d.name||!emailOk||!d.msg||d.msg.length<10){
+  _flashStatus('cfStatus',ar?'يرجى كتابة الاسم وبريد إلكتروني صحيح ورسالة لا تقل عن 10 أحرف.':'Please enter your name, a valid email address, and a message (at least 10 characters).','err');
+  return false;
+ }
+ var mailto='mailto:'+to+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);
+ _flashStatus('cfStatus',ar?'تم تجهيز رسالتك وفتح تطبيق البريد. إذا لم يفتح تلقائياً اضغط «نسخ نص الرسالة» وأرسلها إلى '+to:'Your message is ready and your mail app is opening. If it did not open, click "Copy message" and send it to '+to,'ok');
+ window.location.href=mailto;
+ return false;
+}
+function copyContactDraft(){
+ var ar=lang()==='ar';
+ var d=_buildContactText();
+ if(!d.msg){_flashStatus('cfStatus',ar?'اكتب رسالتك أولاً قبل النسخ.':'Write your message first before copying.','err');return}
+ var full=(ar?'إلى: ':'To: ')+'abdalkader769@gmail.com\n'+(ar?'العنوان: ':'Subject: ')+d.subject+'\n\n'+d.body;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(full).then(function(){_flashStatus('cfStatus',ar?'تم نسخ الرسالة كاملة ✓ يمكنك لصقها وإرسالها عبر بريدك.':'Full message copied ✓ Paste and send it from your email app.','ok')},function(){});
+ }
+}
+function copyEmailAddr(addr,statusId){
+ var ar=lang()==='ar';
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(addr).then(function(){_flashStatus(statusId,ar?'تم نسخ البريد الإلكتروني ✓':'Email address copied ✓','ok')},function(){});
+ }
+}
