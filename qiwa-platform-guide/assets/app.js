@@ -196,44 +196,55 @@ async function siteSearch(input,boxId){
  });
 })();
 function _flashStatus(id,msg,cls){var el=document.getElementById(id);if(!el)return;el.className='c-status '+(cls||'');el.textContent=msg}
-function _buildContactText(){
- var name=(document.getElementById('cfName')||{}).value||'';
- var email=(document.getElementById('cfEmail')||{}).value||'';
- var subj=(document.getElementById('cfSubject')||{}).value||'';
- var msg=(document.getElementById('cfMessage')||{}).value||'';
- name=name.trim();email=email.trim();subj=subj.trim();msg=msg.trim();
- var ar=lang()==='ar';
- var subject=(ar?'[شرح منصة قوى] ':'[Qiwa Platform Guide] ')+subj+(name?' — '+name:'');
- var body=(ar?'الاسم: ':'Name: ')+name+'\n'+(ar?'البريد الإلكتروني: ':'Email: ')+email+'\n'+(ar?'الموضوع: ':'Subject: ')+subj+'\n\n'+msg;
- return {name:name,email:email,subj:subj,msg:msg,subject:subject,body:body};
-}
-function sendContact(e){
- if(e&&e.preventDefault)e.preventDefault();
- var ar=lang()==='ar';
- var d=_buildContactText();
- var to='abdalkader769@gmail.com';
- var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
- if(!d.name||!emailOk||!d.msg||d.msg.length<10){
-  _flashStatus('cfStatus',ar?'يرجى كتابة الاسم وبريد إلكتروني صحيح ورسالة لا تقل عن 10 أحرف.':'Please enter your name, a valid email address, and a message (at least 10 characters).','err');
+// Contact requests are accepted by a server-side service; no mailbox or key is exposed here.
+(function(){
+ const form=document.querySelector('.contact-form');
+ if(!form)return;
+ const button=document.getElementById('cfSend');
+ if(button)button.disabled=false;
+})();
+let contactPending=false,contactAttempt=null;
+function sendContact(event){
+ event.preventDefault();
+ if(contactPending)return false;
+ const form=event.currentTarget, ar=lang()==='ar', button=document.getElementById('cfSend');
+ const name=document.getElementById('cfName').value.trim(), email=document.getElementById('cfEmail').value.trim();
+ const subject=document.getElementById('cfSubject'), msg=document.getElementById('cfMessage').value.trim();
+ const fax=document.getElementById('cfFax').value;
+ if(!name||name.length>120||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||msg.length<10||msg.length>3800){
+  _flashStatus('cfStatus',ar?'يرجى كتابة الاسم وبريد إلكتروني صحيح ورسالة من 10 إلى 3800 حرف.':'Enter your name, a valid email address, and a message of 10–3800 characters.','err');
   return false;
  }
- var mailto='mailto:'+to+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);
- _flashStatus('cfStatus',ar?'تم تجهيز رسالتك وفتح تطبيق البريد. إذا لم يفتح تلقائياً اضغط «نسخ نص الرسالة» وأرسلها إلى '+to:'Your message is ready and your mail app is opening. If it did not open, click "Copy message" and send it to '+to,'ok');
- window.location.href=mailto;
+ const details={fullName:name,email:email,department:['general','correction','general','technical','general'][subject.selectedIndex]||'general',
+  message:(ar?'الموضوع: ':'Subject: ')+subject.options[subject.selectedIndex].text+'\n\n'+msg,fax:fax};
+ const key=JSON.stringify(details);
+ if(!contactAttempt||contactAttempt.key!==key){
+  contactAttempt={key:key,id:crypto.randomUUID()};
+ }
+ const payload={...details,id:contactAttempt.id};
+ contactPending=true;button.disabled=true;button.textContent=ar?'جارٍ الإرسال…':'Sending…';
+ const fields=[...form.querySelectorAll('input,textarea,select')];fields.forEach(el=>el.disabled=true);
+ _flashStatus('cfStatus',ar?'جارٍ إرسال رسالتك…':'Sending your message…','');
+ (async()=>{
+  try{
+   const response=await fetch('https://madarivo.com/api/qiwa-contact',{
+    method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)
+   });
+   const body=await response.json();
+   if(typeof body.message!=='string')throw Error('Invalid confirmation');
+   if(response.ok){
+    _flashStatus('cfStatus',ar?'تم إرسال رسالتك بنجاح. شكرًا لتواصلك معنا.':'Your message was sent successfully. Thank you for contacting us.','ok');
+    form.reset();contactAttempt=null;
+   }else{
+    const error=response.status===429?'Too many messages. Please try again later.':response.status===400||response.status===409?'Check your message and try again.':'Sending could not be confirmed. Please try again shortly.';
+    _flashStatus('cfStatus',ar?body.message:error,'err');
+   }
+  }catch{
+   _flashStatus('cfStatus',ar?'تعذّر تأكيد الإرسال. تحقق من اتصالك وحاول مرة أخرى. رسالتك ما زالت في النموذج.':'Sending could not be confirmed. Check your connection and try again. Your message remains in the form.','err');
+  }finally{
+   contactPending=false;fields.forEach(el=>el.disabled=false);button.disabled=false;button.textContent=ar?'إرسال الرسالة':'Send message';
+  }
+ })();
  return false;
-}
-function copyContactDraft(){
- var ar=lang()==='ar';
- var d=_buildContactText();
- if(!d.msg){_flashStatus('cfStatus',ar?'اكتب رسالتك أولاً قبل النسخ.':'Write your message first before copying.','err');return}
- var full=(ar?'إلى: ':'To: ')+'abdalkader769@gmail.com\n'+(ar?'العنوان: ':'Subject: ')+d.subject+'\n\n'+d.body;
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(full).then(function(){_flashStatus('cfStatus',ar?'تم نسخ الرسالة كاملة ✓ يمكنك لصقها وإرسالها عبر بريدك.':'Full message copied ✓ Paste and send it from your email app.','ok')},function(){});
- }
-}
-function copyEmailAddr(addr,statusId){
- var ar=lang()==='ar';
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(addr).then(function(){_flashStatus(statusId,ar?'تم نسخ البريد الإلكتروني ✓':'Email address copied ✓','ok')},function(){});
- }
 }

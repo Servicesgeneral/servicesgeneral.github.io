@@ -22,21 +22,20 @@
 <div class="disc">شرح منصة قوى هو موقع تعليمي مستقل وغير رسمي، يهدف إلى شرح خدمات منصة قوى وتبسيط إجراءاتها، ولا يتبع منصة قوى أو وزارة الموارد البشرية والتنمية الاجتماعية، ولا يقدم الخدمات الحكومية مباشرة. <a href="https://www.qiwa.sa" rel="noopener">المنصة الرسمية qiwa.sa</a></div>
 <main id="main"><nav class="crumbs" aria-label="breadcrumb"><a href="/qiwa-platform-guide/ar/">الرئيسية</a> › <span aria-current="page">اتصل بنا</span></nav>
 <h1>اتصل بنا</h1>
-<p class="meta">آخر تحديث ومراجعة: 2026-12-29</p>
-<div class="policy-box"><h2>التواصل المباشر عبر البريد الإلكتروني</h2>
-<p>يسعدنا استقبال استفساراتك وملاحظاتك واقتراحات تحديث الشروحات عبر البريد الإلكتروني المباشر للمشروع:</p>
-<div class="contact-direct"><a class="c-email" href="mailto:abdalkader769@gmail.com">abdalkader769@gmail.com</a><button class="btn ghost" type="button" onclick="copyEmailAddr('abdalkader769@gmail.com','cfEmailStatus')">نسخ البريد</button></div>
-<p class="c-status" id="cfEmailStatus" aria-live="polite"></p></div>
+<p class="meta">آخر تحديث ومراجعة: 2026-12-30</p>
 <div class="policy-box"><h2>أرسل رسالة من داخل الصفحة</h2>
-<p>املأ البيانات التالية واضغط «إرسال الرسالة» لتُجهَّز رسالتك وتُفتح مباشرة في تطبيق البريد الخاص بك موجَّهة إلى بريد الموقع، أو اضغط «نسخ نص الرسالة» لإرسالها من أي بريد إلكتروني.</p>
-<form class="contact-form" onsubmit="return sendContact(event)" novalidate>
+<p>أرسل استفسارك أو ملاحظتك مباشرة من هذا النموذج. لن تحتاج إلى فتح تطبيق البريد الإلكتروني.</p>
+<form class="contact-form" method="post" onsubmit="return sendContact(event)" novalidate>
 <div class="c-row">
-<label for="cfName">الاسم <span class="req">*</span><input id="cfName" type="text" required autocomplete="name" placeholder="اكتب اسمك"></label>
-<label for="cfEmail">بريدك الإلكتروني <span class="req">*</span><input id="cfEmail" type="email" required autocomplete="email" placeholder="example@email.com"></label>
+<label for="cfName">الاسم <span class="req">*</span><input id="cfName" type="text" maxlength="120" required autocomplete="name" placeholder="اكتب اسمك"></label>
+<label for="cfEmail">بريدك الإلكتروني <span class="req">*</span><input id="cfEmail" type="email" maxlength="254" required autocomplete="email" placeholder="example@email.com"></label>
 </div>
 <label for="cfSubject">موضوع الرسالة<select id="cfSubject"><option value="استفسار عام">استفسار عام</option><option value="تصحيح أو تحديث معلومة">تصحيح أو تحديث معلومة</option><option value="اقتراح مقالة أو أداة جديدة">اقتراح مقالة أو أداة جديدة</option><option value="مشكلة تقنية أو في إحدى الحاسبات">مشكلة تقنية أو في إحدى الحاسبات</option><option value="شراكة أو إعلان">شراكة أو إعلان</option></select></label>
-<label for="cfMessage">نص الرسالة <span class="req">*</span><textarea id="cfMessage" required placeholder="اكتب تفاصيل استفسارك أو رابط المقالة التي تريد مراجعتها..."></textarea></label>
-<div class="btnrow"><button class="calc" type="submit">إرسال الرسالة</button><button class="btn ghost" type="button" onclick="copyContactDraft()">نسخ نص الرسالة</button></div>
+<label for="cfMessage">نص الرسالة <span class="req">*</span><textarea id="cfMessage" minlength="10" maxlength="3800" required placeholder="اكتب تفاصيل استفسارك أو رابط المقالة التي تريد مراجعتها..."></textarea></label>
+<div hidden aria-hidden="true"><label for="cfFax">Fax</label><input id="cfFax" tabindex="-1" autocomplete="off"></div>
+<p class="meta">تُرسل بيانات النموذج إلى خدمة التواصل الخاصة بالمشرف على الدليل عبر خادم مداريفو ومزود إرسال البريد. راجع <a href="/qiwa-platform-guide/ar/privacy/">سياسة الخصوصية</a>.</p>
+<div class="btnrow"><button id="cfSend" class="calc" type="submit" disabled>إرسال الرسالة</button></div>
+<noscript><p class="err">يرجى تفعيل JavaScript لإرسال الرسالة.</p></noscript>
 <p class="c-status" id="cfStatus" aria-live="polite"></p>
 </form></div>
 <div class="policy-box"><h2>قبل إرسال بلاغ تصحيح</h2>
@@ -60,4 +59,4 @@
 <div class="cookie" id="cookie" role="dialog" aria-label="إشعار الخصوصية">
 <p>نحفظ تفضيلاتك على جهازك. <a href="/qiwa-platform-guide/ar/privacy/">الخصوصية</a></p>
 <button class="hbtn" type="button" onclick="cookieChoice('essential')">فهمت</button></div>
-<script src="/qiwa-platform-guide/assets/app.js?v=29c" defer></script></body></html>
+<script src="/qiwa-platform-guide/assets/app.js?v=contact-direct-1" defer></script></body></html>

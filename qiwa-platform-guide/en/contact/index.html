@@ -22,21 +22,20 @@
 <div class="disc">Qiwa Platform Guide is an independent, unofficial educational website explaining Qiwa services. It is not affiliated with Qiwa or the Ministry of Human Resources and Social Development, and does not provide government services directly. <a href="https://www.qiwa.sa" rel="noopener">Official qiwa.sa</a></div>
 <main id="main"><nav class="crumbs" aria-label="breadcrumb"><a href="/qiwa-platform-guide/en/">Home</a> › <span aria-current="page">Contact Us</span></nav>
 <h1>Contact Us</h1>
-<p class="meta">Last updated &amp; reviewed: 2026-12-29</p>
-<div class="policy-box"><h2>Direct Email Contact</h2>
-<p>We welcome questions, editorial feedback, and content update suggestions via our direct project email:</p>
-<div class="contact-direct"><a class="c-email" href="mailto:abdalkader769@gmail.com">abdalkader769@gmail.com</a><button class="btn ghost" type="button" onclick="copyEmailAddr('abdalkader769@gmail.com','cfEmailStatus')">Copy email</button></div>
-<p class="c-status" id="cfEmailStatus" aria-live="polite"></p></div>
+<p class="meta">Last updated &amp; reviewed: 2026-12-30</p>
 <div class="policy-box"><h2>Send a Message From This Page</h2>
-<p>Fill out the form below and click "Send message" to open a pre-addressed email in your mail app, or use "Copy message" to paste it into any email service.</p>
-<form class="contact-form" onsubmit="return sendContact(event)" novalidate>
+<p>Send your question or feedback directly through this form, without opening an email app.</p>
+<form class="contact-form" method="post" onsubmit="return sendContact(event)" novalidate>
 <div class="c-row">
-<label for="cfName">Your name <span class="req">*</span><input id="cfName" type="text" required autocomplete="name" placeholder="Enter your name"></label>
-<label for="cfEmail">Your email <span class="req">*</span><input id="cfEmail" type="email" required autocomplete="email" placeholder="example@email.com"></label>
+<label for="cfName">Your name <span class="req">*</span><input id="cfName" type="text" maxlength="120" required autocomplete="name" placeholder="Enter your name"></label>
+<label for="cfEmail">Your email <span class="req">*</span><input id="cfEmail" type="email" maxlength="254" required autocomplete="email" placeholder="example@email.com"></label>
 </div>
 <label for="cfSubject">Subject<select id="cfSubject"><option value="General inquiry">General inquiry</option><option value="Correction or content update">Correction or content update</option><option value="Suggest an article or tool">Suggest an article or tool</option><option value="Technical or calculator issue">Technical or calculator issue</option><option value="Partnership or advertising">Partnership or advertising</option></select></label>
-<label for="cfMessage">Message <span class="req">*</span><textarea id="cfMessage" required placeholder="Share your question or the article URL you would like us to review..."></textarea></label>
-<div class="btnrow"><button class="calc" type="submit">Send message</button><button class="btn ghost" type="button" onclick="copyContactDraft()">Copy message</button></div>
+<label for="cfMessage">Message <span class="req">*</span><textarea id="cfMessage" minlength="10" maxlength="3800" required placeholder="Share your question or the article URL you would like us to review..."></textarea></label>
+<div hidden aria-hidden="true"><label for="cfFax">Fax</label><input id="cfFax" tabindex="-1" autocomplete="off"></div>
+<p class="meta">Form details are sent to the guide administrator through the Madarivo server and email delivery provider. See the <a href="/qiwa-platform-guide/en/privacy/">privacy policy</a>.</p>
+<div class="btnrow"><button id="cfSend" class="calc" type="submit" disabled>Send message</button></div>
+<noscript><p class="err">Enable JavaScript to send a message.</p></noscript>
 <p class="c-status" id="cfStatus" aria-live="polite"></p>
 </form></div>
 <div class="policy-box"><h2>When Reporting a Correction</h2>
@@ -60,4 +59,4 @@
 <div class="cookie" id="cookie" role="dialog" aria-label="Privacy notice">
 <p>Preferences are saved on this device. <a href="/qiwa-platform-guide/en/privacy/">Privacy</a></p>
 <button class="hbtn" type="button" onclick="cookieChoice('essential')">Got it</button></div>
-<script src="/qiwa-platform-guide/assets/app.js?v=29c" defer></script></body></html>
+<script src="/qiwa-platform-guide/assets/app.js?v=contact-direct-1" defer></script></body></html>
