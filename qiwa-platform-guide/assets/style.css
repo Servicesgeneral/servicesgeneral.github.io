@@ -167,3 +167,44 @@ html.dark .contact-form .req{color:#fda4a4}
 html.dark .c-status.ok{color:#5eead4}
 .c-status.err{color:#b3261e}
 html.dark .c-status.err{color:#fda4a4}
+
+/* Section headings only: never resize service cards, article thumbnails or the brand. */
+#main > .section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 6px;
+  line-height: 1.35;
+}
+#main > .section-title > .section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+#main > .section-title > .section-icon > svg.ic {
+  display: block;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+}
+#main > .section-title > .section-title-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#main > .section-description {
+  margin: 0 0 12px;
+  color: var(--mut);
+  line-height: 1.55;
+  font-size: 15px;
+}
+@media (min-width: 768px) {
+  #main > .section-title { margin-top: 8px; }
+}
+@media (max-width: 380px) {
+  #main > .section-title { gap: 10px; }
+  #main > .section-title > .section-title-text { font-size: 22px; }
+}
